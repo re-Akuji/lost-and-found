@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up — Lost &amp; Found Board</title>
+    <meta name="description" content="Create an account on the Lost &amp; Found Board to report lost items and help others find theirs." />
+    <link rel="stylesheet" href="./css/signup.css" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <h2>Create Account</h2>
+
+      <form id="signupForm" novalidate>
+
+        <div class="auth-field">
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Full Name"
+            autocomplete="name"
+            required
+          />
+          <span class="field-error" id="name-error" role="alert"></span>
+        </div>
+
+        <div class="auth-field">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Email"
+            autocomplete="email"
+            required
+          />
+          <span class="field-error" id="email-error" role="alert"></span>
+        </div>
+
+        <div class="auth-field">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Password (min. 8 characters)"
+            autocomplete="new-password"
+            required
+            minlength="8"
+          />
+          <!-- password strength indicator -->
+          <div class="pw-strength" id="pw-strength">
+            <div class="pw-strength__bar" id="pw-strength-bar"></div>
+          </div>
+          <span class="pw-strength__label" id="pw-strength-label"></span>
+          <span class="field-error" id="password-error" role="alert"></span>
+        </div>
+
+        <button type="submit" id="signup-btn">Sign Up</button>
+      </form>
+
+      <p>Already have an account? <a href="/login.html">Login</a></p>
+      <div id="error-msg" role="alert"></div>
+    </div>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

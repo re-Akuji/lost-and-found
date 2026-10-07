@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Lost Item — Lost &amp; Found Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <a class="sidebar-brand" href="/">
+          <span class="brand-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 7 9-7" />
+            </svg>
+          </span>
+          <div class="title">
+            <h3>Lost &amp; Found</h3>
+            <p>Board</p>
+          </div>
+        </a>
+        <nav class="sidebar-nav" aria-label="Main">
+          <a href="/" class="nav-item" data-page="dashboard">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path
+                d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"
+              />
+            </svg>
+            Dashboard
+          </a>
+          <a
+            href="/report-item"
+            class="nav-item is-active"
+            data-page="report"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Report Lost Item
+          </a>
+          <a href="/found" class="nav-item" data-page="found">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M6 8h12l1 12H5L6 8Z" />
+              <path d="M9 8V7a3 3 0 0 1 6 0v1" />
+            </svg>
+            Found Items
+          </a>
+          <a href="/reports" class="nav-item" data-page="reports">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="6" y="3" width="12" height="18" rx="2" />
+              <path d="M9 8h6M9 12h6M9 16h4" />
+            </svg>
+            My Reports
+          </a>
+          <a href="/about" class="nav-item" data-page="about">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v6M12 8h.01" />
+            </svg>
+            About
+          </a>
+        </nav>
+        <div class="sidebar-user">
+          <span class="avatar" aria-hidden="true">U</span>
+          <div class="user-meta">
+            <strong>Loading…</strong>
+            <span></span>
+          </div>
+          <button class="user-menu" type="button" aria-label="Account menu">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="main page is-visible" id="report">
+          <header class="page-header">
+            <div class="greetings">
+              <h1>Report Lost Item</h1>
+              <p>
+                Share the details so the community can help you find it.
+              </p>
+            </div>
+          </header>
+
+          <div class="split-layout">
+            <form class="panel form-card" id="report-form">
+              <div
+                class="type-toggle"
+                role="radiogroup"
+                aria-label="Report type"
+              >
+                <label class="type-option">
+                  <input type="radio" name="type" value="lost" checked />
+                  <span>Lost</span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="type" value="found" />
+                  <span>Found</span>
+                </label>
+              </div>
+
+              <div class="form-grid">
+                <label class="field">
+                  <span>Item name</span>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="e.g. Black Wallet"
+                    required
+                  />
+                </label>
+                <label class="field">
+                  <span>Category</span>
+                  <select name="category" required>
+                    <option value="">Select a category</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="documents">Documents</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="accessories">Accessories</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+                <label class="field field--full">
+                  <span>Description</span>
+                  <textarea
+                    name="description"
+                    rows="4"
+                    placeholder="Color, brand, unique marks, or contents..."
+                    required
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Last seen location</span>
+                  <input
+                    type="text"
+                    name="location"
+                    placeholder="e.g. Library, 2nd floor"
+                    required
+                  />
+                </label>
+                <label class="field">
+                  <span>Date</span>
+                  <input type="date" name="date" required />
+                </label>
+                <label class="field">
+                  <span>Contact email</span>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Loading…"
+                    required
+                  />
+                </label>
+                <label class="field">
+                  <span>Phone (optional)</span>
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="09XX XXX XXXX"
+                  />
+                </label>
+                <label class="field field--full file-field">
+                  <span>Photo (optional)</span>
+                  <input type="file" name="photo" accept="image/*" />
+                </label>
+              </div>
+
+              <div class="form-actions">
+                <a class="ghost-btn" href="/">Cancel</a>
+                <button class="report-btn" type="submit">
+                  Submit Report
+                </button>
+              </div>
+            </form>
+
+            <aside class="panel tips-card">
+              <h3>Tips for a better match</h3>
+              <ul>
+                <li>
+                  Mention distinctive details only the owner would know.
+                </li>
+                <li>
+                  Avoid posting passwords, ID numbers, or home addresses.
+                </li>
+                <li>
+                  Choose the closest location so nearby people can help.
+                </li>
+                <li>A clear photo makes matching much faster.</li>
+              </ul>
+              <div class="tip-note">
+                After you submit, the report appears in
+                <strong>My Reports</strong> and on the dashboard.
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./js/sidebar-user.js"></script>
+    <script src="./js/report-item.js"></script>
+  </body>
+</html>

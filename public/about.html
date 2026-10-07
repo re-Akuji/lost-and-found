@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — Lost & Found Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <a class="sidebar-brand" href="/">
+          <span class="brand-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 7 9-7" />
+            </svg>
+          </span>
+          <div class="title">
+            <h3>Lost & Found</h3>
+            <p>Board</p>
+          </div>
+        </a>
+        <nav class="sidebar-nav" aria-label="Main">
+          <a href="/" class="nav-item" data-page="dashboard">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path
+                d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"
+              />
+            </svg>
+            Dashboard
+          </a>
+          <a href="/report-item" class="nav-item" data-page="report">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Report Lost Item
+          </a>
+          <a href="/found" class="nav-item" data-page="found">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M6 8h12l1 12H5L6 8Z" />
+              <path d="M9 8V7a3 3 0 0 1 6 0v1" />
+            </svg>
+            Found Items
+          </a>
+          <a href="/reports" class="nav-item" data-page="reports">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="6" y="3" width="12" height="18" rx="2" />
+              <path d="M9 8h6M9 12h6M9 16h4" />
+            </svg>
+            My Reports
+          </a>
+          <a href="/about" class="nav-item is-active" data-page="about">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v6M12 8h.01" />
+            </svg>
+            About
+          </a>
+        </nav>
+        <div class="sidebar-user">
+          <span class="avatar" aria-hidden="true">U</span>
+          <div class="user-meta">
+            <strong>Loading…</strong>
+            <span></span>
+          </div>
+          <button class="user-menu" type="button" aria-label="Account menu">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="main page is-visible" id="about">
+          <header class="page-header">
+            <div class="greetings">
+              <h1>About the Board</h1>
+              <p>
+                A simple place for the community to reunite people with their
+                things.
+              </p>
+            </div>
+          </header>
+
+          <section class="panel about-hero">
+            <h2>Lost & Found Board</h2>
+            <p>
+              Post lost or found items, browse recent reports, and claim matches
+              without sharing more personal information than you need to.
+            </p>
+          </section>
+
+          <section class="status-boxes about-steps">
+            <article class="box">
+              <span class="stat-icon stat-icon--lost">1</span>
+              <div>
+                <p class="stat-label">Report</p>
+                <h3>Post an item</h3>
+                <p>
+                  Describe what was lost or found and where it was last seen.
+                </p>
+              </div>
+            </article>
+            <article class="box">
+              <span class="stat-icon stat-icon--found">2</span>
+              <div>
+                <p class="stat-label">Discover</p>
+                <h3>Browse matches</h3>
+                <p>
+                  Use search and filters to find listings that look familiar.
+                </p>
+              </div>
+            </article>
+            <article class="box">
+              <span class="stat-icon stat-icon--resolved">3</span>
+              <div>
+                <p class="stat-label">Return</p>
+                <h3>Claim and close</h3>
+                <p>
+                  Verify ownership, arrange a handoff, and mark the report
+                  resolved.
+                </p>
+              </div>
+            </article>
+          </section>
+
+          <section class="split-layout">
+            <article class="panel">
+              <h3>Guidelines</h3>
+              <ul class="plain-list">
+                <li>
+                  Be honest and specific, but leave out sensitive IDs or
+                  passwords.
+                </li>
+                <li>Meet in public campus areas when exchanging an item.</li>
+                <li>Only claim items you can reasonably prove are yours.</li>
+                <li>Update or close your report once the item is returned.</li>
+              </ul>
+            </article>
+            <article class="panel">
+              <h3>Need help?</h3>
+              <p class="help-copy">
+                Questions about a listing or a claim can be sent to the board
+                coordinators.
+              </p>
+              <p class="help-copy">
+                <strong>Email:</strong> lostandfound@campus.edu
+              </p>
+              <p class="help-copy">
+                <strong>Hours:</strong> Mon–Fri, 8:00 AM – 5:00 PM
+              </p>
+              <a class="report-btn" href="/report-item">Report an item</a>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/js/sidebar-user.js"></script>
+  </body>
+</html>

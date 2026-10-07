@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Reports â€” Lost & Found Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <a class="sidebar-brand" href="/">
+          <span class="brand-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 7 9-7" />
+            </svg>
+          </span>
+          <div class="title">
+            <h3>Lost & Found</h3>
+            <p>Board</p>
+          </div>
+        </a>
+        <nav class="sidebar-nav" aria-label="Main">
+          <a href="/" class="nav-item" data-page="dashboard">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path
+                d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"
+              />
+            </svg>
+            Dashboard
+          </a>
+          <a href="/report-item" class="nav-item" data-page="report">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Report Lost Item
+          </a>
+          <a href="/found" class="nav-item" data-page="found">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M6 8h12l1 12H5L6 8Z" />
+              <path d="M9 8V7a3 3 0 0 1 6 0v1" />
+            </svg>
+            Found Items
+          </a>
+          <a href="/reports" class="nav-item is-active" data-page="reports">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="6" y="3" width="12" height="18" rx="2" />
+              <path d="M9 8h6M9 12h6M9 16h4" />
+            </svg>
+            My Reports
+          </a>
+          <a href="/about" class="nav-item" data-page="about">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v6M12 8h.01" />
+            </svg>
+            About
+          </a>
+        </nav>
+        <div class="sidebar-user">
+          <span class="avatar" aria-hidden="true">U</span>
+          <div class="user-meta">
+            <strong>Loading…</strong>
+            <span></span>
+          </div>
+          <button class="user-menu" type="button" aria-label="Account menu">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="main page is-visible" id="reports">
+          <header class="page-header">
+            <div class="greetings">
+              <h1>My Reports</h1>
+              <p id="reports-subtitle">Track the items you have reported.</p>
+            </div>
+            <a class="report-btn" href="/report-item">+ New Report</a>
+          </header>
+
+          <div class="tabs" role="tablist" aria-label="Filter my reports">
+            <button class="tab is-active" type="button" data-filter="all">
+              All
+            </button>
+            <button class="tab" type="button" data-filter="lost">Lost</button>
+            <button class="tab" type="button" data-filter="found">Found</button>
+            <button class="tab" type="button" data-filter="resolved">
+              Resolved
+            </button>
+          </div>
+
+          <section class="recent-reports">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th class="col-actions">
+                      <span class="sr-only">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="my-reports-body">
+                  <!-- Populated dynamically by js/reports.js -->
+                </tbody>
+              </table>
+            </div>
+            <footer class="table-footer">
+              <p id="my-reports-count">Showing 3 reports.</p>
+            </footer>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./js/sidebar-user.js"></script>
+    <script src="./js/reports.js"></script>
+  </body>
+</html>

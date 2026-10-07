@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — Lost &amp; Found Board</title>
+    <meta name="description" content="Sign in to the Lost &amp; Found Board to report lost items and browse found items in your community." />
+    <link rel="stylesheet" href="./css/login.css" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <h2>Welcome back!</h2>
+
+      <!-- success banner (shown after successful signup redirect) -->
+      <div class="form-success-banner" id="signup-success" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>
+        Account created! You can now log in.
+      </div>
+
+      <form id="loginForm" novalidate>
+
+        <div class="auth-field">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Email"
+            autocomplete="email"
+            required
+          />
+          <span class="field-error" id="email-error" role="alert"></span>
+        </div>
+
+        <div class="auth-field">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Password"
+            autocomplete="current-password"
+            required
+          />
+          <span class="field-error" id="password-error" role="alert"></span>
+        </div>
+
+        <button type="submit" id="login-btn">Login</button>
+      </form>
+
+      <p>Don't have an account? <a href="/signup.html">Sign Up</a></p>
+      <div id="error-msg" role="alert"></div>
+    </div>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>
