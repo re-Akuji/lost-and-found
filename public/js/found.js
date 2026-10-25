@@ -1,24 +1,9 @@
 /* found.js — fetches found items from the API and renders them dynamically */
+/* Depends on: utils.js (showToast, escapeHtml, formatDate, THUMB_CLASS_MAP) */
 
 const foundFilter  = document.getElementById('found-filter');
 const foundGrid    = document.getElementById('found-grid');
 const foundEmpty   = document.getElementById('found-empty');
-
-// ── Category icon mapping ───────────────────────────────────────────────────
-const thumbClass = {
-  electronics: 'item-thumb--phone',
-  documents:   'item-thumb--id',
-  clothing:    'item-thumb--hoodie',
-  accessories: 'item-thumb--bottle',
-  other:       'item-thumb--wallet',
-};
-
-// ── Date formatter ──────────────────────────────────────────────────────────
-function formatDate(dateStr) {
-  if (!dateStr) return '—';
-  const d = new Date(dateStr);
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
 
 // ── Build a card element from a report row ──────────────────────────────────
 function buildCard(report) {
@@ -27,18 +12,18 @@ function buildCard(report) {
   article.dataset.name     = (report.name || '').toLowerCase();
   article.dataset.category = (report.category || '').toLowerCase();
 
-  const thumb = thumbClass[report.category] || 'item-thumb--wallet';
+  const thumb = THUMB_CLASS_MAP[report.category] || 'item-thumb--wallet';
 
   article.innerHTML = `
     <span class="item-thumb ${thumb} found-card__thumb"></span>
     <span class="badge badge--found">Found</span>
-    <h3>${escHtml(report.name)}</h3>
-    <p>${escHtml(report.description || '')}</p>
+    <h3>${escapeHtml(report.name)}</h3>
+    <p>${escapeHtml(report.description || '')}</p>
     <div class="found-card__meta">
-      <span>${escHtml(report.location)}</span>
+      <span>${escapeHtml(report.location)}</span>
       <span>${formatDate(report.date)}</span>
     </div>
-    <button class="report-btn" type="button" data-claim="${escHtml(report.name)}" data-id="${report.id}">
+    <button class="report-btn" type="button" data-claim="${escapeHtml(report.name)}" data-id="${report.id}">
       Claim Item
     </button>
   `;
@@ -49,33 +34,6 @@ function buildCard(report) {
   });
 
   return article;
-}
-
-// ── Simple HTML escaper ─────────────────────────────────────────────────────
-function escHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-// ── Toast helper ─────────────────────────────────────────────────────────────
-const TOAST_ICONS = { success: '✓', error: '✕', info: 'i', warning: '!' };
-
-function showToast(message, type = 'info') {
-  const toast = document.getElementById('toast');
-  if (!toast) return;
-
-  toast.className = `toast toast--${type}`;
-  toast.innerHTML = `
-    <span class="toast__icon">${TOAST_ICONS[type] || '•'}</span>
-    <span class="toast__msg">${message}</span>
-  `;
-  toast.classList.add('is-visible');
-
-  clearTimeout(toast._hideTimer);
-  toast._hideTimer = setTimeout(() => toast.classList.remove('is-visible'), 4000);
 }
 
 

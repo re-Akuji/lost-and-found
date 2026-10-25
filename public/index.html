@@ -95,10 +95,10 @@
           </a>
         </nav>
         <div class="sidebar-user">
-          <span class="avatar" aria-hidden="true">G</span>
+          <span class="avatar" aria-hidden="true">U</span>
           <div class="user-meta">
-            <strong>Guest User</strong>
-            <span>guest@gmail.com</span>
+            <strong>Loading…</strong>
+            <span></span>
           </div>
           <button class="user-menu" type="button" aria-label="Account menu">
             <svg
@@ -117,7 +117,7 @@
         <section class="main page is-visible" id="dashboard">
           <header class="page-header">
             <div class="greetings">
-              <h1>Welcome back, Guest!</h1>
+              <h1 id="dashboard-greeting">Welcome back!</h1>
               <p>Here's what's happening with lost and found items.</p>
             </div>
             <a class="report-btn" href="/report-item">+ Report Lost Item</a>
@@ -204,6 +204,7 @@
               <option value="documents">Documents</option>
               <option value="clothing">Clothing</option>
               <option value="accessories">Accessories</option>
+              <option value="other">Other</option>
             </select>
             <select name="status" aria-label="Status">
               <option value="">All Status</option>
@@ -250,13 +251,7 @@
             <footer class="table-footer">
               <p>Loading reports...</p>
               <nav class="pagination" aria-label="Reports pages">
-                <button type="button" aria-label="Previous page">‹</button>
-                <button type="button" class="is-active" aria-current="page">
-                  1
-                </button>
-                <button type="button">2</button>
-                <button type="button">3</button>
-                <button type="button" aria-label="Next page">›</button>
+                <!-- Pagination buttons rendered dynamically by app.js -->
               </nav>
             </footer>
           </section>
@@ -265,6 +260,7 @@
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./js/utils.js"></script>
     <script src="./js/sidebar-user.js"></script>
     <script src="./js/app.js"></script>
   </body>

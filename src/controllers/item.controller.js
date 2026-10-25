@@ -58,7 +58,6 @@ async function getMyReports(req, res, next) {
  */
 async function createReport(req, res, next) {
     try {
-        console.log('New report received:', req.body);
         const insertId = await itemService.createItem(req.body);
         res.status(201).json({
             success: true,

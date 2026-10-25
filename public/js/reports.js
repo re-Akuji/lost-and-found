@@ -1,6 +1,7 @@
 /* reports.js — fetches the current user's reports and renders them */
+/* Depends on: utils.js (showToast, escapeHtml, formatDate, THUMB_CLASS_MAP) */
 
-const tabs          = document.querySelectorAll('.tab');           // fixed: querySelectorAll
+const tabs          = document.querySelectorAll('.tab');
 const reportsTbody  = document.getElementById('my-reports-body');
 const reportsCount  = document.getElementById('my-reports-count');
 const reportsSubtitle = document.getElementById('reports-subtitle');
@@ -12,48 +13,6 @@ document.addEventListener('user:loaded', (e) => {
   }
 });
 
-// ── Date formatter ──────────────────────────────────────────────────────────
-function formatDate(dateStr) {
-  if (!dateStr) return '—';
-  const d = new Date(dateStr);
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
-
-// ── HTML escaper ────────────────────────────────────────────────────────────
-function escHtml(str) {
-  return String(str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-// ── Toast ───────────────────────────────────────────────────────────────────
-const TOAST_ICONS = { success: '✓', error: '✕', info: 'i', warning: '!' };
-
-function showToast(message, type = 'info') {
-  const toast = document.getElementById('toast');
-  if (!toast) return;
-
-  toast.className = `toast toast--${type}`;
-  toast.innerHTML = `
-    <span class="toast__icon">${TOAST_ICONS[type] || '•'}</span>
-    <span class="toast__msg">${message}</span>
-  `;
-  toast.classList.add('is-visible');
-
-  clearTimeout(toast._hideTimer);
-  toast._hideTimer = setTimeout(() => toast.classList.remove('is-visible'), 4000);
-}
-
-// ── Thumb class mapping ──────────────────────────────────────────────────────
-const thumbClass = {
-  electronics: 'item-thumb--phone',
-  documents:   'item-thumb--id',
-  clothing:    'item-thumb--hoodie',
-  accessories: 'item-thumb--bottle',
-  other:       'item-thumb--wallet',
-};
 
 // ── Build a table row for a report ─────────────────────────────────────────
 function buildRow(report) {

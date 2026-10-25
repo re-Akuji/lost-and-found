@@ -35,7 +35,7 @@ async function fetchReportsFromServer() {
       reportedBy: r.reported_by || r.reportedBy || "Anonymous",
       contactEmail: r.email || "",
       contactPhone: r.phone || "",
-      thumb: getThumbClass(r.name, r.category)
+      thumb: getThumbClassForItem(r.name, r.category)
     }));
 
     updateDashboard();
@@ -81,33 +81,14 @@ async function deleteReportOnServer(id) {
 
 /**
  * Format a date value into a readable string.
+ * (delegates to shared formatDate from utils.js)
  */
-function formatDate(dateVal) {
-  if (!dateVal) return "N/A";
-  try {
-    const d = new Date(dateVal);
-    if (isNaN(d.getTime())) return String(dateVal);
-    return d.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric"
-    });
-  } catch {
-    return String(dateVal);
-  }
-}
 
-function getThumbClass(name = "", category = "") {
-  const n = name.toLowerCase();
-  const c = category.toLowerCase();
-  if (n.includes("wallet") || n.includes("purse") || n.includes("card")) return "wallet";
-  if (n.includes("phone") || n.includes("iphone") || n.includes("pod") || n.includes("airpod")) return "phone";
-  if (n.includes("id") || n.includes("card") || n.includes("license") || c === "documents") return "id";
-  if (n.includes("charger") || n.includes("laptop") || n.includes("cable") || n.includes("calc")) return "charger";
-  if (n.includes("bottle") || n.includes("flask") || n.includes("cup")) return "bottle";
-  if (n.includes("hoodie") || n.includes("jacket") || n.includes("shirt") || c === "clothing") return "hoodie";
-  if (n.includes("umbrella")) return "umbrella";
-  return "wallet";
+function getThumbClassForItem(name = '', category = '') {
+  // Use shared category map from utils.js
+  const catThumb = THUMB_CLASS_MAP[(category || '').toLowerCase()];
+  if (catThumb) return catThumb.replace('item-thumb--', '');
+  return 'wallet';
 }
 
 
@@ -225,7 +206,7 @@ function renderTable() {
   } else {
     tbody.innerHTML = pageItems
       .map((item) => {
-        const thumbClass = `item-thumb--${item.thumb || getThumbClass(item.name, item.category)}`;
+        const thumbClass = `item-thumb--${item.thumb || getThumbClassForItem(item.name, item.category)}`;
         const typeBadge = item.type === "lost" ? "badge--lost" : "badge--found";
         const statusBadge = item.status === "resolved" ? "badge--resolved" : "badge--open";
 
@@ -501,31 +482,7 @@ function openDetailsModal(item) {
   }
 }
 
-// =============================================================================
-// 8. Toast Notifications
-// =============================================================================
 
-let toastTimeout = null;
-
-const TOAST_ICONS_MAP = { success: '✓', error: '✕', info: 'i', warning: '!' };
-
-function showToast(message, type = "info") {
-  const toast = document.getElementById("toast");
-  if (!toast) return;
-
-  clearTimeout(toastTimeout);
-
-  toast.className = `toast toast--${type}`;
-  toast.innerHTML = `
-    <span class="toast__icon">${TOAST_ICONS_MAP[type] || '•'}</span>
-    <span class="toast__msg">${message}</span>
-  `;
-  toast.classList.add("is-visible");
-
-  toastTimeout = setTimeout(() => {
-    toast.classList.remove("is-visible");
-  }, 4000);
-}
 
 
 // =============================================================================
@@ -579,41 +536,12 @@ function setupMobileSidebar() {
   });
 }
 
-// =============================================================================
-// 10. User Account Menu
-// =============================================================================
 
-function setupUserMenu() {
-  const userMenuBtn = document.querySelector(".user-menu");
-  if (!userMenuBtn) return;
 
-  userMenuBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    showToast("Signed in as Guest User (guest@gmail.com)", "info");
-  });
-}
+
 
 // =============================================================================
-// 11. Utilities
-// =============================================================================
-
-function escapeHtml(str) {
-  if (!str) return "";
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-function capitalize(str) {
-  if (!str) return "";
-  return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
-}
-
-// =============================================================================
-// 12. Main Initialization & Event Bindings
+// 8. Main Initialization & Event Bindings
 // =============================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -704,10 +632,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 4. Mobile navigation & user menu
+  // 4. Mobile navigation
   setupMobileSidebar();
-  setupUserMenu();
 
-  // 5. Fetch data from MySQL backend and render dashboard
+  // 5. Dynamic greeting with user name
+  document.addEventListener('user:loaded', (e) => {
+    const greetEl = document.getElementById('dashboard-greeting');
+    if (greetEl && e.detail.name) {
+      greetEl.textContent = `Welcome back, ${e.detail.name}!`;
+    }
+  });
+
+  // 6. Fetch data from MySQL backend and render dashboard
   fetchReportsFromServer();
 });
