@@ -9,7 +9,20 @@
   </head>
   <body>
     <div class="auth-container">
-      <h2>Welcome back!</h2>
+      <div class="auth-brand">
+        <span class="auth-brand__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 7l9 7 9-7" />
+          </svg>
+        </span>
+        <span class="auth-brand__name">
+          Lost &amp; Found
+          <small>Community Board</small>
+        </span>
+      </div>
+      <h1>Welcome back!</h1>
+      <p class="auth-intro">Sign in to manage your reports and reconnect belongings.</p>
 
       <!-- success banner (shown after successful signup redirect) -->
       <div class="form-success-banner" id="signup-success" role="status">
@@ -22,11 +35,12 @@
       <form id="loginForm" novalidate>
 
         <div class="auth-field">
+          <label for="email">Email address</label>
           <input
             type="email"
             id="email"
             name="email"
-            placeholder="Email"
+            placeholder="you@example.com"
             autocomplete="email"
             required
           />
@@ -34,11 +48,12 @@
         </div>
 
         <div class="auth-field">
+          <label for="password">Password</label>
           <input
             type="password"
             id="password"
             name="password"
-            placeholder="Password"
+            placeholder="Enter your password"
             autocomplete="current-password"
             required
           />

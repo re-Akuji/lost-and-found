@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light;
+
+  --font-sans: "Manrope", "Avenir Next", system-ui, sans-serif;
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.9375rem;
+  --font-size-lg: 1.125rem;
+
+  --bg-main: #f3f7f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f7f9f9;
+  --text-primary: #19323b;
+  --text-secondary: #627780;
+  --text-tertiary: #81939a;
+  --muted: var(--text-secondary);
+  --border-light: #e1e9e9;
+  --border-strong: #cbd8d9;
+
+  --primary-dark: #173b45;
+  --primary-light: #edf4f4;
+  --nav-active-bg: #e2f1ef;
+  --nav-active: #187b73;
+  --nav-active-hover: #12665f;
+  --focus-ring: rgba(24, 123, 115, 0.22);
+
+  --sidebar-bg: #12323b;
+  --sidebar-text: #d8e5e5;
+  --sidebar-muted: #91aaad;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.12);
+
+  --status-lost-bg: #fce9e7;
+  --status-lost-text: #ad4642;
+  --status-found-bg: #e3f2eb;
+  --status-found-text: #267354;
+  --status-open-bg: #e8f0fa;
+  --status-open-text: #315f99;
+  --status-resolved-bg: #edf1f2;
+  --status-resolved-text: #52636b;
+
+  --accent-warning-bg: #fff3d9;
+  --accent-warning-icon: #a76612;
+  --stat-lost-bg: #e8f0fa;
+  --stat-lost-icon: #426fa5;
+  --stat-found-bg: #e3f2eb;
+  --stat-found-icon: #267354;
+  --stat-resolved-bg: #fff1dd;
+  --stat-resolved-icon: #a76612;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --radius-sm: 0.625rem;
+  --radius: 0.875rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(19, 50, 59, 0.035), 0 10px 28px rgba(19, 50, 59, 0.055);
+  --shadow-card-hover: 0 4px 12px rgba(19, 50, 59, 0.06), 0 18px 38px rgba(19, 50, 59, 0.09);
+  --shadow-popover: 0 18px 44px rgba(19, 50, 59, 0.16);
+  --sidebar-width: 264px;
+}
