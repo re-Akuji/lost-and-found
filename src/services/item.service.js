@@ -47,8 +47,18 @@ async function getMyItems(email, type) {
  * @param {object} data
  * @returns {Promise<number>} insertId
  */
-async function createItem(data) {
-    const { type, name, category, description, location, date, email, phone } = data;
+async function createItem(data, ownerEmail) {
+    if (!ownerEmail) {
+        const err = new Error('Not logged in');
+        err.status = 401;
+        throw err;
+    }
+
+    const reportData = {
+        ...(data && typeof data === 'object' ? data : {}),
+        email: ownerEmail
+    };
+    const { type, name, category, description, location, date, email, phone } = reportData;
     const errors = [];
 
     if (!type || !VALID_TYPES.includes(type)) {
@@ -90,16 +100,28 @@ async function createItem(data) {
         throw err;
     }
 
-    return itemModel.create(data);
+    return itemModel.create(reportData);
 }
 
 /**
  * Update a report's status.
  * @param {number} id
  * @param {string} status
+ * @param {string} ownerEmail
  * @returns {Promise<void>}
  */
-async function updateItemStatus(id, status) {
+async function updateItemStatus(id, status, ownerEmail) {
+    const reportId = Number(id);
+    if (!Number.isInteger(reportId) || reportId < 1) {
+        const err = new Error('Invalid report ID');
+        err.status = 400;
+        throw err;
+    }
+    if (!ownerEmail) {
+        const err = new Error('Not logged in');
+        err.status = 401;
+        throw err;
+    }
     if (!status) {
         const err = new Error('Status is required');
         err.status = 400;
@@ -111,7 +133,7 @@ async function updateItemStatus(id, status) {
         throw err;
     }
 
-    const affected = await itemModel.updateStatus(id, status);
+    const affected = await itemModel.updateStatus(reportId, status, ownerEmail);
     if (affected === 0) {
         const err = new Error('Report not found');
         err.status = 404;
@@ -122,16 +144,23 @@ async function updateItemStatus(id, status) {
 /**
  * Delete a report by ID.
  * @param {number|string} id
+ * @param {string} ownerEmail
  * @returns {Promise<void>}
  */
-async function deleteItem(id) {
-    if (!id || isNaN(Number(id))) {
+async function deleteItem(id, ownerEmail) {
+    const reportId = Number(id);
+    if (!Number.isInteger(reportId) || reportId < 1) {
         const err = new Error('Invalid report ID');
         err.status = 400;
         throw err;
     }
+    if (!ownerEmail) {
+        const err = new Error('Not logged in');
+        err.status = 401;
+        throw err;
+    }
 
-    const affected = await itemModel.remove(id);
+    const affected = await itemModel.remove(reportId, ownerEmail);
     if (affected === 0) {
         const err = new Error('Report not found or already deleted');
         err.status = 404;

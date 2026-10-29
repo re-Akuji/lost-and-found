@@ -30,7 +30,7 @@ function buildCard(report) {
 
   // Claim button handler
   article.querySelector('[data-claim]').addEventListener('click', () => {
-    showToast(`Claim request noted for "${report.name}". Contact: ${report.email || 'finder'}`);
+    showToast(`To claim "${report.name}", contact the board coordinators on the About page.`);
   });
 
   return article;

@@ -58,7 +58,8 @@ async function getMyReports(req, res, next) {
  */
 async function createReport(req, res, next) {
     try {
-        const insertId = await itemService.createItem(req.body);
+        const userEmail = req.session && req.session.userEmail;
+        const insertId = await itemService.createItem(req.body, userEmail);
         res.status(201).json({
             success: true,
             message: 'Report created successfully',
@@ -75,8 +76,9 @@ async function createReport(req, res, next) {
 async function updateReportStatus(req, res, next) {
     try {
         const { id } = req.params;
-        const { status } = req.body;
-        await itemService.updateItemStatus(id, status);
+        const { status } = req.body || {};
+        const userEmail = req.session && req.session.userEmail;
+        await itemService.updateItemStatus(id, status, userEmail);
         res.json({
             success: true,
             message: `Report status updated to "${status}" successfully`
@@ -92,7 +94,8 @@ async function updateReportStatus(req, res, next) {
 async function deleteReport(req, res, next) {
     try {
         const { id } = req.params;
-        await itemService.deleteItem(id);
+        const userEmail = req.session && req.session.userEmail;
+        await itemService.deleteItem(id, userEmail);
         res.json({ success: true, message: 'Report deleted successfully' });
     } catch (err) {
         next(err);

@@ -10,7 +10,8 @@ const db = require('../config/db');
  */
 async function findAll() {
     const [rows] = await db.query(`
-        SELECT * FROM reports
+        SELECT id, type, name, category, description, location, date, status, created_at
+        FROM reports
         ORDER BY created_at DESC
     `);
     return rows;
@@ -23,7 +24,8 @@ async function findAll() {
  */
 async function findByType(type) {
     const [rows] = await db.query(`
-        SELECT * FROM reports
+        SELECT id, type, name, category, description, location, date, status, created_at
+        FROM reports
         WHERE type = ? AND status = 'active'
         ORDER BY created_at DESC
     `, [type]);
@@ -81,25 +83,37 @@ async function create({ type, name, category, description, location, date, email
  * Update the status of a single report.
  * @param {number} id
  * @param {string} status
+ * @param {string} email
  * @returns {Promise<number>} affectedRows
  */
-async function updateStatus(id, status) {
+async function updateStatus(id, status, email) {
     const [result] = await db.query(
-        `UPDATE reports SET status = ? WHERE id = ?`,
-        [status, id]
+        `UPDATE reports SET status = ? WHERE id = ? AND email = ?`,
+        [status, id, email]
     );
+
+    // MySQL may report zero changed rows when the status already had this value.
+    if (result.affectedRows === 0) {
+        const [rows] = await db.query(
+            `SELECT id FROM reports WHERE id = ? AND email = ? LIMIT 1`,
+            [id, email]
+        );
+        return rows.length ? 1 : 0;
+    }
+
     return result.affectedRows;
 }
 
 /**
  * Delete a report by its primary key.
  * @param {number} id
+ * @param {string} email
  * @returns {Promise<number>} affectedRows
  */
-async function remove(id) {
+async function remove(id, email) {
     const [result] = await db.query(
-        `DELETE FROM reports WHERE id = ?`,
-        [id]
+        `DELETE FROM reports WHERE id = ? AND email = ?`,
+        [id, email]
     );
     return result.affectedRows;
 }
