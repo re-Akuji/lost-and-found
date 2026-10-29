@@ -15,11 +15,19 @@ function showToast(message, type = 'info') {
 
   clearTimeout(_toastTimeout);
 
-  toast.className = `toast toast--${type}`;
-  toast.innerHTML = `
-    <span class="toast__icon">${TOAST_ICONS[type] || '•'}</span>
-    <span class="toast__msg">${message}</span>
-  `;
+  const toastType = Object.prototype.hasOwnProperty.call(TOAST_ICONS, type)
+    ? type
+    : 'info';
+  const icon = document.createElement('span');
+  icon.className = 'toast__icon';
+  icon.textContent = TOAST_ICONS[toastType];
+
+  const msg = document.createElement('span');
+  msg.className = 'toast__msg';
+  msg.textContent = String(message ?? '');
+
+  toast.className = `toast toast--${toastType}`;
+  toast.replaceChildren(icon, msg);
   toast.classList.add('is-visible');
 
   _toastTimeout = setTimeout(() => {
@@ -72,10 +80,3 @@ const THUMB_CLASS_MAP = {
   accessories: 'item-thumb--bottle',
   other:       'item-thumb--wallet',
 };
-
-function getThumbClass(name = '', category = '') {
-  // Try category map first
-  const catThumb = THUMB_CLASS_MAP[(category || '').toLowerCase()];
-  if (catThumb) return catThumb;
-  return 'item-thumb--wallet';
-}

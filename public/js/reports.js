@@ -20,7 +20,7 @@ function buildRow(report) {
   tr.dataset.type   = report.type;
   tr.dataset.status = report.status;
 
-  const thumb = thumbClass[report.category] || 'item-thumb--wallet';
+  const thumb = THUMB_CLASS_MAP[report.category] || 'item-thumb--wallet';
 
   const typeBadgeClass   = report.type === 'lost' ? 'badge--lost' : 'badge--found';
   const statusBadgeClass =
@@ -33,17 +33,17 @@ function buildRow(report) {
       <div class="item-cell">
         <span class="item-thumb ${thumb}"></span>
         <div>
-          <strong>${escHtml(report.name)}</strong>
-          <span>${escHtml(report.description || '')}</span>
+          <strong>${escapeHtml(report.name)}</strong>
+          <span>${escapeHtml(report.description || '')}</span>
         </div>
       </div>
     </td>
-    <td><span class="badge ${typeBadgeClass}">${escHtml(report.type)}</span></td>
-    <td><span class="badge ${statusBadgeClass}">${escHtml(report.status)}</span></td>
+    <td><span class="badge ${typeBadgeClass}">${escapeHtml(report.type)}</span></td>
+    <td><span class="badge ${statusBadgeClass}">${escapeHtml(report.status)}</span></td>
     <td>${formatDate(report.date)}</td>
-    <td>${escHtml(report.location)}</td>
+    <td>${escapeHtml(report.location)}</td>
     <td>
-      <button class="row-menu" type="button" aria-label="Row actions" data-id="${report.id}" data-status="${escHtml(report.status)}">
+      <button class="row-menu" type="button" aria-label="Row actions" data-id="${report.id}" data-status="${escapeHtml(report.status)}">
         ⋯
       </button>
     </td>

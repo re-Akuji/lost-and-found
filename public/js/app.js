@@ -84,7 +84,7 @@ async function deleteReportOnServer(id) {
  * (delegates to shared formatDate from utils.js)
  */
 
-function getThumbClassForItem(name = '', category = '') {
+function getThumbClassForItem(category = '') {
   // Use shared category map from utils.js
   const catThumb = THUMB_CLASS_MAP[(category || '').toLowerCase()];
   if (catThumb) return catThumb.replace('item-thumb--', '');
@@ -206,7 +206,7 @@ function renderTable() {
   } else {
     tbody.innerHTML = pageItems
       .map((item) => {
-        const thumbClass = `item-thumb--${item.thumb || getThumbClassForItem(item.name, item.category)}`;
+        const thumbClass = `item-thumb--${item.thumb || getThumbClassForItem(item.category)}`;
         const typeBadge = item.type === "lost" ? "badge--lost" : "badge--found";
         const statusBadge = item.status === "resolved" ? "badge--resolved" : "badge--open";
 

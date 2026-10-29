@@ -1,7 +1,41 @@
 /* report-item.js — full form validation + submit to /api/reports */
+/* Depends on: utils.js (showToast) */
 
 const form       = document.getElementById('report-form');
 const emailField = form.querySelector('[name="email"]');
+
+const typeInputs = form.querySelectorAll('[name="type"]');
+const itemNameField = form.querySelector('[name="name"]');
+const locationField = form.querySelector('[name="location"]');
+const dateField = form.querySelector('[name="date"]');
+const pageTitle = document.querySelector('#report .greetings h1');
+const pageIntro = document.querySelector('#report .greetings p');
+const locationLabel = locationField.closest('.field').querySelector('span');
+const dateLabel = dateField.closest('.field').querySelector('span');
+
+const requestedType = new URLSearchParams(window.location.search).get('type');
+if (requestedType === 'lost' || requestedType === 'found') {
+  typeInputs.forEach((input) => {
+    input.checked = input.value === requestedType;
+  });
+}
+
+function updateReportTypeCopy() {
+  const isFound = form.querySelector('[name="type"]:checked').value === 'found';
+  document.title = `${isFound ? 'Report a Found Item' : 'Report a Lost Item'} — Lost & Found Board`;
+  pageTitle.textContent = isFound ? 'Report a Found Item' : 'Report a Lost Item';
+  pageIntro.textContent = isFound
+    ? 'Share the details so the item can be returned to its owner.'
+    : 'Share the details so the community can help you find it.';
+  locationLabel.textContent = isFound ? 'Found at' : 'Last seen location';
+  dateLabel.textContent = isFound ? 'Date found' : 'Date lost';
+  itemNameField.placeholder = isFound
+    ? 'e.g. Black Wallet found near the library'
+    : 'e.g. Black Wallet';
+}
+
+typeInputs.forEach((input) => input.addEventListener('change', updateReportTypeCopy));
+updateReportTypeCopy();
 
 // ── Pre-fill email from current session user ──────────────────────────────────
 document.addEventListener('user:loaded', (e) => {
@@ -12,33 +46,6 @@ document.addEventListener('user:loaded', (e) => {
 
 if (window.currentUser && emailField && window.currentUser.email) {
   emailField.value = window.currentUser.email;
-}
-
-// ── Toast ─────────────────────────────────────────────────────────────────────
-
-const TOAST_ICONS = {
-  success: '✓',
-  error:   '✕',
-  info:    'i',
-  warning: '!',
-};
-
-function showToast(message, type = 'success') {
-  const toast = document.getElementById('toast');
-  if (!toast) return;
-
-  // Clear previous type classes
-  toast.className = 'toast';
-  toast.innerHTML = `
-    <span class="toast__icon">${TOAST_ICONS[type] || '•'}</span>
-    <span class="toast__msg">${message}</span>
-  `;
-  toast.classList.add(`toast--${type}`, 'is-visible');
-
-  clearTimeout(toast._hideTimer);
-  toast._hideTimer = setTimeout(() => {
-    toast.classList.remove('is-visible');
-  }, 4000);
 }
 
 // ── Field validation helpers ──────────────────────────────────────────────────
